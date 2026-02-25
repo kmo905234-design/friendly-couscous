@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>High-Precision 1920x720 HMI Restoration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --bg-gradient-start: #3a404d;
+            --bg-gradient-end: #1a1c22;
+            --accent-red: #E63946;
+            --text-main: #000000;
+            --text-secondary: #555555;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --pill-bg: #000000;
+            --climate-bg: #000000;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 30%, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-main);
+            width: 1920px;
+            height: 720px;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }.icon-thick {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-left {
+            width: 100px;
+            height: 100%;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .triangle-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+            margin-bottom: auto;
+        }
+        .triangle-outline {
+             width: 0; 
+             height: 0; 
+             border-top: 8px solid transparent;
+             border-bottom: 8px solid transparent;
+             border-left: 12px solid transparent;
+             position: relative;
+        }.play-outline {
+            box-sizing: border-box;
+            height: 14px;
+            width: 14px;
+            border-style: solid;
+            border-width: 14px 0 14px 22px;
+            border-color: transparent transparent transparent rgba(255,255,255,0.7);
+            position: relative;
+        }
+        .play-outline::after {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: -20px;
+            border-style: solid;
+            border-width: 12px 0 12px 19px;
+            border-color: transparent transparent transparent var(--bg-gradient-end);}.nav-pill {
+            width: 72px;
+            background-color: var(--pill-bg);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 0;
+            gap: 45px;
+            height: 580px;
+        }
+        .main-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.15));
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            border-radius: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 50px 80px;
+            flex: 1;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            color: #222;
+        }
+        .progress-bar-bg {
+            height: 4px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 2px;
+            position: relative;
+        }
+        .progress-bar-active {
+            height: 100%;
+            background: #FF3B30;border-radius: 2px;
+        }
+        .progress-handle {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .climate-bar {
+            height: 100px;
+            background: #000000;
+            width: 1920px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: white;
+        }
+        .climate-group {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .climate-icon-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+        }
+        .seat-heat-lines {
+            display: flex;
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .heat-line {
+            width: 14px;
+            height: 3px;
+            background-color: #E63946;
+        }
+        .album-art-gradient {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(100,100,100,0.3));
+        }
+        .square-dots {
+            display: flex;
+            gap: 6px;
+            margin-top: 24px;
+        }
+        .square-dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 2px;
+        }
+        .square-dot:last-child {
+            background: rgba(255,255,255,0.2);
+        }
+        .fan-text {
+            font-family: 'Segoe UI', sans-serif;}
+        .temp-text {
+             font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body>
+<div class="flex h-[620px] w-full">
+<aside class="sidebar-left">
+<span class="material-symbols-outlined text-[32px] text-white/90">notifications</span>
+<div class="square-dots">
+<div class="square-dot bg-white"></div>
+<div class="square-dot"></div>
+<div class="square-dot"></div>
+<div class="square-dot"></div>
+</div>
+<div class="triangle-stack flex flex-col items-center mt-12 gap-5">
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+<span class="material-symbols-outlined text-white/60 text-[20px]" style="transform: scaleX(0.8)">play_arrow</span>
+</div>
+<div class="mt-auto flex flex-col items-center mb-6 gap-6">
+<div class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center">
+</div>
+<img alt="User Avatar" class="w-[56px] h-[56px] rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxLx0_pi01QJss8ttJJ556tvb2TCtX-xuS4DbrIhoYnQlIPudBmMuhFcyEkvjCMtVZm3PhBxaHNJxrrH_efXhugtb8I3dC6-ePtgtSw9CUU4j8cBmxrIE8cogvY-CtUdNyi8YtTOiX1-6RtnLaCiW5Z94_Rt27AgF6xYKZgJW_ePYGBX2J-rOS022CpFtZ1WcEOR_0qgQQWW-TIQy_jeVo4lr42aFOL9t6eO5Au9qFzhfbeiwSffnn3Zdu9Nt51uyxgpm3R3RgJug"/>
+</div>
+</aside>
+<div class="w-[100px] flex items-center justify-center h-full pt-10 pb-10">
+<nav class="nav-pill">
+<span class="material-symbols-outlined text-[32px] text-white">home</span>
+<span class="material-symbols-outlined text-[32px] text-white">grid_view</span>
+<span class="material-symbols-outlined text-[32px] text-white">sound_sampler</span> 
+<span class="material-symbols-outlined text-[32px] text-white">brush</span>
+<span class="material-symbols-outlined text-[32px] text-white">smartphone</span> 
+<span class="material-symbols-outlined text-[32px] text-white mt-auto">power</span> 
+</nav>
+</div>
+<main class="flex-1 flex flex-col pr-12 pt-8 pb-12 pl-4">
+<div class="flex items-center gap-16 mb-6 pl-4">
+<span class="material-symbols-outlined text-white/70 text-[36px]" style="font-weight: 200;">keyboard_backspace</span> 
+<div class="w-10 h-10 bg-[#FF3B30] rounded-lg flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-[24px]">sensors</span> 
+</div>
+</div>
+<div class="main-card flex gap-12">
+<div class="flex-1 flex flex-col justify-between py-4">
+<div class="mt-4">
+<h1 class="text-[32px] font-bold leading-tight text-black/90 tracking-wide mb-2">【发刊词】《易经》中到底蕴含着什么大智慧</h1>
+<p class="text-[20px] font-normal text-black/50 tracking-wide">张其成讲《易经》</p>
+</div>
+<div class="space-y-10 mb-2">
+<div class="flex items-center gap-6">
+<span class="text-[14px] text-black/60 font-medium w-10">02:45</span>
+<div class="flex-1 progress-bar-bg bg-black/10">
+<div class="progress-bar-active w-[35%] shadow-[0_0_10px_rgba(255,59,48,0.5)]"></div>
+<div class="progress-handle left-[35%]"></div>
+</div>
+<span class="text-[14px] text-black/60 font-medium w-10">05:21</span>
+</div>
+<div class="flex items-center justify-between px-2">
+<span class="material-symbols-outlined text-[36px] text-black/70">format_list_bulleted</span>
+<div class="flex items-center gap-20">
+<span class="material-symbols-outlined text-[44px] text-black/80 font-light">skip_previous</span>
+<div class="flex gap-2">
+<div class="w-[3px] h-[40px] bg-black/80 rounded-full"></div>
+<div class="w-[3px] h-[40px] bg-black/80 rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-[44px] text-black/80 font-light">skip_next</span>
+</div>
+<span class="material-symbols-outlined text-[36px] text-black/70">sync</span>
+</div>
+</div>
+</div>
+<div class="w-[340px] h-[340px] album-art-gradient rounded-[8px] relative flex items-center justify-center shadow-inner border border-white/20">
+<span class="material-symbols-outlined text-[100px] text-white drop-shadow-md" style="font-weight: 200;">sensors</span>
+<span class="material-symbols-outlined text-[28px] text-orange-400 absolute bottom-5 left-5" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</div>
+</main>
+</div>
+<footer class="climate-bar">
+<div class="climate-group">
+<div class="climate-icon-col">
+<span class="material-symbols-outlined text-[32px]">wind_power</span> 
+<span class="text-[10px] font-bold text-white/60 mt-1 tracking-wider">MAX</span>
+</div>
+<div class="climate-icon-col">
+<span class="material-symbols-outlined text-[32px]">windshield_defrost_rear</span> 
+<span class="text-[10px] font-bold text-white/60 mt-1 tracking-wider">REAR</span>
+</div>
+<div class="climate-icon-col">
+<span class="material-symbols-outlined text-[32px] text-white/50">airline_seat_recline_extra</span>
+<div class="seat-heat-lines opacity-50">
+<div class="heat-line bg-gray-600"></div>
+<div class="heat-line bg-gray-600"></div>
+<div class="heat-line bg-gray-600"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[28px] text-white/40 ml-2">mode_fan</span>
+</div>
+<div class="climate-group">
+<span class="material-symbols-outlined text-blue-500 text-[36px]">remove</span>
+<div class="flex flex-col items-center">
+<span class="text-[11px] font-bold text-white/50 mb-1">AUTO</span>
+<span class="text-[40px] font-light leading-none">22.0<span class="text-[24px] ml-1">°C</span></span>
+</div>
+<span class="material-symbols-outlined text-red-500 text-[36px]">add</span>
+</div>
+<div class="flex items-center gap-16 px-8">
+<div class="flex flex-col items-center border-b-2 border-white pb-1 px-2">
+<span class="text-[11px] font-bold text-white/50">AUTO</span>
+<span class="text-[18px] font-medium tracking-wide">Intensive</span>
+</div>
+<div class="flex flex-col items-center opacity-60">
+<span class="text-[18px] font-medium tracking-wide">A/C</span>
+<span class="text-[10px] font-bold mt-[-2px]">MAX</span>
+</div>
+<div class="text-[18px] font-medium tracking-wide opacity-60">MENU</div>
+</div>
+<div class="climate-group">
+<div class="climate-icon-col opacity-50">
+<span class="material-symbols-outlined text-[32px]">wind_power</span>
+<span class="text-[10px] font-bold text-white/60 mt-1 tracking-wider">MAX</span>
+</div>
+<div class="climate-icon-col relative pb-2 border-b-2 border-white">
+<span class="material-symbols-outlined text-[32px]">windshield_defrost_rear</span>
+<span class="text-[10px] font-bold text-white/60 mt-1 tracking-wider">REAR</span>
+</div>
+<div class="flex items-center gap-4 ml-6">
+<span class="material-symbols-outlined text-white text-[32px]">remove</span>
+<div class="flex items-center gap-1 mx-2">
+<span class="text-[36px] font-light fan-text">3</span>
+<span class="material-symbols-outlined text-[24px] text-white/70">mode_fan</span>
+</div>
+<span class="material-symbols-outlined text-white text-[32px]">add</span>
+</div>
+<span class="material-symbols-outlined text-[28px] text-white/40 ml-2">mode_fan</span>
+<div class="climate-icon-col ml-4">
+<span class="material-symbols-outlined text-[32px] text-white">airline_seat_recline_extra</span>
+<div class="seat-heat-lines">
+<div class="heat-line"></div>
+<div class="heat-line"></div>
+<div class="heat-line"></div>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>
